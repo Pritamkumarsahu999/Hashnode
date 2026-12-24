@@ -1,5 +1,9 @@
+require("dotenv").config();
+
 const express = require("express");
 const app = express();
+
+const PORT = process.env.PORT; 
 
 app.use(express.json());
 
@@ -16,6 +20,6 @@ app.post("/login/submit",(req,res)=>{
     res.send("Your form submitted.");
 })
 
-app.listen(3000,()=>{
-    console.log(`Our server is running through port 3000`);
+app.listen(PORT,()=>{
+    console.log(`Our server is running through port ${PORT}`);
 })
