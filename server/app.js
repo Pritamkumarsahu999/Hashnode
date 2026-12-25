@@ -1,25 +1,41 @@
-require("dotenv").config();
+require("dotenv").config();         //make connection with .env and importing the .env file
+ 
+const express = require("express");  //importing express
+const app = express();               //making the app 
 
-const express = require("express");
-const app = express();
+const PORT = process.env.PORT;        //importing the port 3000 which is hidden by gitignore
 
-const PORT = process.env.PORT; 
+app.use(express.json());              //here we parse the data 
+const connectDB = require("./config/db");
+const mongoose = require("mongoose");
 
-app.use(express.json());
-
-app.get("/",(req,res)=>{
-    res.send("We are entering our project.");
+app.get("/",(req,res)=>{              //passing the https the route
+    res.send("We are entering our project.");   //after entering the request we got 
 })
 
-app.get("/login",(req,res)=>{
-    res.send("Your are login in.")
-})
+app.get("/login",(req,res)=>{             //passing the https login route 
+    res.send("Your are login in.")        //we are getting a response
+}) 
 
-app.post("/login/submit",(req,res)=>{
-    console.log(req.body);
+app.post("/login/submit",(req,res)=>{          //passing the https req.body contents 
+     console.log(req.body);                    //getting the content form req.body form the login inputs
     res.send("Your form submitted.");
 })
 
-app.listen(PORT,()=>{
-    console.log(`Our server is running through port ${PORT}`);
-})
+
+//start server after database start
+const startServer = async()=>{
+    try{
+        await connectDB();
+        
+        app.listen(PORT,()=>{
+            console.log(`Your server started in port ${PORT}`);
+        })
+    }
+    catch(err){
+        console.log("Server start failed ", err.message);
+        process.exit(1);
+    }
+}
+
+startServer();
