@@ -3,6 +3,7 @@ require("dotenv").config();         //make connection with .env and importing th
 
 const tagsRouter = require("./routes/tagsRoutes");
 const userRouter = require("./routes/userRoutes");
+const postRouter = require("./routes/postRoutes");
 const express = require("express");  //importing express
 const app = express();               //making the app 
 
@@ -10,6 +11,7 @@ const PORT = process.env.PORT;        //importing the port 3000 which is hidden 
 
 app.use("/api/users",userRouter);
 app.use("/api/tags",tagsRouter);
+app.use("/api/post",postRouter);
 app.use(express.json());              //here we parse the data 
 const connectDB = require("./config/db");
 const mongoose = require("mongoose");
