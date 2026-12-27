@@ -1,5 +1,7 @@
 require("dotenv").config();         //make connection with .env and importing the .env file
 
+
+const tagsRouter = require("./routes/tagsRoutes");
 const userRouter = require("./routes/userRoutes");
 const express = require("express");  //importing express
 const app = express();               //making the app 
@@ -7,6 +9,7 @@ const app = express();               //making the app
 const PORT = process.env.PORT;        //importing the port 3000 which is hidden by gitignore
 
 app.use("/api/users",userRouter);
+app.use("/api/tags",tagsRouter);
 app.use(express.json());              //here we parse the data 
 const connectDB = require("./config/db");
 const mongoose = require("mongoose");
